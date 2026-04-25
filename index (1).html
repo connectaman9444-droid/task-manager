@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager — Aman Raj</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <div class="app">
+
+      <!-- Header -->
+      <header class="header">
+        <h1>Task Manager</h1>
+        <p>Stay on top of your work, one task at a time.</p>
+      </header>
+
+      <!-- Stats -->
+      <section class="stats" aria-label="Task summary">
+        <div class="stat">
+          <span class="stat-num" id="s-total">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="s-done">0</span>
+          <span class="stat-label">Done</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="s-pending">0</span>
+          <span class="stat-label">Pending</span>
+        </div>
+      </section>
+
+      <!-- Progress Bar -->
+      <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+        <div class="progress-fill" id="progress"></div>
+      </div>
+
+      <!-- Add Task -->
+      <section class="add-box" aria-label="Add new task">
+        <div class="add-row">
+          <input
+            type="text"
+            id="task-input"
+            placeholder="Add a new task..."
+            maxlength="120"
+            aria-label="Task title"
+            autocomplete="off"
+          />
+          <button class="add-btn" id="add-btn" aria-label="Add task">+ Add</button>
+        </div>
+        <div class="meta-row">
+          <select id="prio-sel" aria-label="Priority">
+            <option value="medium">Medium priority</option>
+            <option value="high">High priority</option>
+            <option value="low">Low priority</option>
+          </select>
+          <select id="cat-sel" aria-label="Category">
+            <option value="General">General</option>
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Study">Study</option>
+            <option value="Health">Health</option>
+          </select>
+          <input type="date" id="due-sel" aria-label="Due date" />
+        </div>
+      </section>
+
+      <!-- Filters & Sort -->
+      <div class="filters" role="toolbar" aria-label="Filter and sort tasks">
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+        <button class="filter-btn" data-filter="done" aria-pressed="false">Done</button>
+        <div class="filter-right">
+          <select id="sort-sel" aria-label="Sort tasks">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="priority">By priority</option>
+            <option value="due">By due date</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Task List -->
+      <main>
+        <ul class="task-list" id="task-list" aria-label="Task list" aria-live="polite"></ul>
+      </main>
+
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
